@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de CEP e Endereço | Dev App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <header>
+      <h1>Buscador de CEP & Endereço</h1>
+      <p>Consulte por número do CEP ou por nome da rua/cidade</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-cep" onclick="switchTab('cep')">Por CEP</button>
+      <button class="tab-btn" id="tab-address" onclick="switchTab('address')">Por Endereço</button>
+    </div>
+
+    <!-- Form Busca por CEP -->
+    <div id="sec-cep" class="search-section">
+      <div class="search-box">
+        <input type="text" id="cep-input" placeholder="Digite o CEP (ex: 57000000)" maxlength="8">
+        <button onclick="searchByCEP()">Buscar</button>
+      </div>
+    </div>
+
+    <!-- Form Busca por Endereço -->
+    <div id="sec-address" class="search-section hidden">
+      <div class="form-grid">
+        <select id="uf-input">
+          <option value="">UF</option>
+          <option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option>
+          <option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option>
+          <option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option>
+          <option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option>
+          <option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+          <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+          <option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option>
+          <option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option>
+          <option value="SE">SE</option><option value="TO">TO</option>
+        </select>
+        <input type="text" id="cidade-input" placeholder="Cidade (ex: Maceio)">
+        <input type="text" id="rua-input" placeholder="Rua / Logradouro (min 3 letras)">
+        <button onclick="searchByAddress()">Buscar</button>
+      </div>
+    </div>
+
+    <p id="error-msg" class="error-msg"></p>
+
+    <!-- Lista de Resultados -->
+    <div id="results-container" class="results-container"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
